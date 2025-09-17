@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sindoorify - #EkDeshEkDhadkan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{background:#FAFAFA;color:#0D1B2A;overflow-x:hidden;}
+    header{position:sticky;top:0;width:100%;background:rgba(13,27,42,0.95);backdrop-filter:blur(6px);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:1000;}
+    header nav a{margin:0 1rem;color:#FAFAFA;text-decoration:none;font-weight:600;position:relative;}
+    header nav a::after{content:"";position:absolute;width:0;height:2px;bottom:-4px;left:0;background:#FF6F00;transition:0.3s;}
+    header nav a:hover::after{width:100%;}
+    .hero{position:relative;height:90vh;background:linear-gradient(135deg,#FF6F00,#ffffff,#007F5F);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
+    .hero h1{font-size:3rem;color:#0D1B2A;font-weight:700;z-index:2;position:relative;}
+    .hero p{font-size:1.3rem;color:#333;margin-top:1rem;z-index:2;position:relative;}
+    .chakra-hero{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:250px;height:250px;opacity:0.3;z-index:1;animation:spin 40s linear infinite;}
+    @keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+    .search-bar{text-align:center;margin:2rem auto;}
+    .search-bar input{padding:0.8rem 1.2rem;width:60%;border-radius:2rem;border:2px solid #FF6F00;font-size:1rem;outline:none;}
+    .products{padding:4rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;}
+    .card{background:#fff;border-radius:1rem;box-shadow:0 4px 10px rgba(0,0,0,0.1);overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;display:none;}
+    .card:hover{transform:translateY(-8px);box-shadow:0 6px 16px rgba(255,111,0,0.4);}
+    .card img{width:100%;height:200px;object-fit:cover;}
+    .card-body{padding:1rem;}
+    .card-body h3{font-size:1.2rem;font-weight:600;color:#0D1B2A;}
+    .card-body p{font-size:0.9rem;margin:0.5rem 0;color:#333;}
+    .card-body a{display:inline-block;margin-top:0.5rem;padding:0.5rem 1rem;background:linear-gradient(45deg,#007F5F,#0D1B2A);color:#fff;text-decoration:none;border-radius:1.5rem;}
+    .card-body a:hover{background:linear-gradient(45deg,#FF6F00,#FFD369);}
+    .about,.contact{padding:4rem 2rem;text-align:center;color:#0D1B2A;opacity:0;transform:translateY(50px);transition:all 1s ease-out;}
+    .about{background:linear-gradient(135deg,#FF6F00,#ffffff);}
+    .contact{background:linear-gradient(135deg,#ffffff,#007F5F);}
+    .about.show,.contact.show{opacity:1;transform:translateY(0);}
+    .about h2,.contact h2{font-size:2rem;margin-bottom:1rem;}
+    .contact a.button{display:inline-block;margin-top:1.5rem;padding:0.8rem 1.5rem;background:linear-gradient(45deg,#FF6F00,#FFD369);color:#0D1B2A;font-weight:600;border-radius:2rem;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    footer{background:#0D1B2A;color:#FFD369;text-align:center;padding:2rem;}
+    @media(max-width:768px){.hero h1{font-size:2rem;}.hero p{font-size:1rem;}.search-bar input{width:90%;}.chakra-hero{width:150px;height:150px;}}
+  </style>
+</head>
+<body>
+  <header>
+    <h2 style="color:#FFD369">Sindoorify</h2>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <img src="https://i.ibb.co/G4TBL4KV/IMG-20250917-212244.jpg"
+
+
+      alt="Ashoka Chakra" class="chakra-hero">
+    <h1>Operation Sindoor</h1>
+    <p>#EkDeshEkDhadkan</p>
+  </section>
+
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search Indian Products...">
+  </div>
+
+  <section class="products" id="products"></section>
+
+  <section class="about" id="about">
+    <h2>About Sindoorify</h2>
+    <p>Sindoorify is a proud initiative to support Indian products and showcase the heartbeat of our nation. Our mission is to bring authentic, high-quality Indian brands directly to you.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to collaborate? Reach out to us!</p>
+    <a href="mailto:info@sindoorify.in" class="button">Send Email</a>
+  </section>
+
+  <footer>
+    <p>© 2025 Sindoorify. Proudly Indian 🇮🇳</p>
+  </footer>
+
+  <script>
+    const products = [
+      // Toothpaste
+      {img:"https://i.ibb.co/vxrvxHdq/IMG-20250917-213147.jpg", name:"Dabur Red Paste", brand:"Dabur", desc:"Ayurvedic toothpaste for strong teeth & gums", link:"https://www.amazon.in/dp/B07994XGQM", category:"toothpaste"},
+      {img:"https://i.ibb.co/JwssPkWv/IMG-20250917-213855.jpg", name:"Vicco Vajradanti", brand:"Vicco", desc:"Herbal toothpaste with natural ingredients", link:"https://www.amazon.in/dp/B07CZQPK1M", category:"toothpaste"},
+      {img:"https://i.ibb.co/d4MfnLXp/IMG-20250917-214559.jpg", name:"Patanjali Dant Kanti", brand:"Patanjali", desc:"Herbal care for teeth & gums", link:"https://www.amazon.in/dp/B00V3HZM8C", category:"toothpaste"},
+      {img:"https://i.ibb.co/qFCzHj5x/IMG-20250917-215848.jpg", name:"Ayush Toothpaste", brand:"Ayush", desc:"Ayurvedic solution for dental care", link:"https://www.amazon.in/dp/B01N0X4R26", category:"toothpaste"},
+      {img:"https://i.ibb.co/FfDgZHx/IMG-20250917-215318.jpg", name:"Meswak Toothpaste", brand:"Dabur", desc:"Toothpaste enriched with Meswak herb", link:"https://www.amazon.in/dp/B00V3H07PQ", category:"toothpaste"},
+      // TV
+      {img:"https://i.ibb.co/tpQNc978/IMG-20250917-220451.jpg", name:"Onida 43 inch Smart TV", brand:"Onida", desc:"Full HD Android Smart TV", link:"https://www.amazon.in/dp/B0DS23P92M", category:"tv"},
+      {img:"https://i.ibb.co/C3yz4MFy/IMG-20250917-221155.jpg", name:"Micromax 40 inch LED TV", brand:"Micromax", desc:"HD Ready LED TV", link:"https://www.amazon.in/dp/B00J4RHTHS", category:"tv"},
+      {img:"https://i.ibb.co/RT5X94N9/IMG-20250917-231324.jpg", name:"Vu Premium TV", brand:"Vu", desc:"Ultra HD Smart LED TV", link:"https://www.amazon.in/dp/B09Q9W6R4D", category:"tv"},
+      {img:"https://i.ibb.co/SwFPCcVJ/IMG-20250917-231839.jpg", name:"Kodak 32 inch TV", brand:"Kodak", desc:"HD Ready Smart LED TV", link:"https://www.amazon.in/dp/B08JVC5FSW", category:"tv"},
+      {img:"https://i.ibb.co/2DrwF7s/IMG-20250917-232301.jpg", name:"BPL Smart TV", brand:"BPL", desc:"Android Smart LED TV", link:"https://www.amazon.in/dp/B08ZJNQ3BP", category:"tv"},
+      // You can continue to fill mobiles, washing machines, tea, soap, oil, cloth brand, sunscreen, cosmetics...
+    ];
+
+    const container=document.querySelector(".products");
+    const search=document.getElementById("search");
+
+    function displayProducts(filter=""){
+      container.innerHTML="";
+      let found=false;
+      products.forEach(p=>{
+        if(p.name.toLowerCase().includes(filter)||p.brand.toLowerCase().includes(filter)||p.category.toLowerCase().includes(filter)){
+          const card=document.createElement("div");
+          card.className="card";
+          card.style.display="block";
+          card.innerHTML=`
+            <img src="${p.img}" alt="${p.name}">
+            <div class="card-body">
+              <h3>${p.name}</h3>
+              <p><strong>Brand:</strong> ${p.brand}</p>
+              <p>${p.desc}</p>
+              <a href="${p.link}" target="_blank">Buy Now</a>
+            </div>`;
+          container.appendChild(card);
+          found=true;
+        }
+      });
+      if(!found && filter!==""){container.innerHTML="<p>No Indian products found for your search.</p>";}
+    }
+
+    search.addEventListener("keyup",()=>{displayProducts(search.value.toLowerCase());});
+
+    // Scroll reveal
+    const reveals=document.querySelectorAll(".about,.contact");
+    window.addEventListener("scroll",()=>{
+      const trigger=window.innerHeight*0.85;
+      reveals.forEach(el=>{
+        const rect=el.getBoundingClientRect();
+        if(rect.top<trigger){el.classList.add("show");}
+      });
+    });
+  </script>
+</body>
+</html>
